@@ -1,0 +1,232 @@
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-heading h1 {
+  margin: 4px 0 0;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.15;
+}
+
+.accounts-count {
+  padding: 6px 12px;
+  border: 1px solid var(--color-brand-border);
+  border-radius: 999px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.accounts-empty {
+  padding: 32px 24px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 18px;
+}
+
+.account-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 20px;
+}
+
+.account-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.account-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+.account-type {
+  margin: 18px 0 0;
+  font-size: 20px;
+  text-transform: capitalize;
+}
+
+.account-number {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.account-balance {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+}
+
+.account-balance-label {
+  margin: 2px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.account-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-card {
+    padding: 20px;
+  }
+}
+
+.money-card {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 20px;
+}
+
+.money-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.money-card-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.money-card-head p {
+  margin: 3px 0 0;
+  color: var(--color-muted);
+  font-size: 13.5px;
+}
+
+.money-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-surface-subtle);
+}
+
+.money-tab {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.money-tab.active {
+  background: var(--color-surface);
+  color: var(--color-brand);
+  box-shadow: 0 1px 3px rgb(16 29 56 / 10%);
+}
+
+.money-tab:disabled {
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.money-form {
+  display: grid;
+  gap: 14px;
+}
+
+.money-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+
+.money-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.money-form input,
+.money-form select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 9px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.money-form input:focus,
+.money-form select:focus {
+  border-color: var(--color-brand);
+  outline: 3px solid rgb(36 78 219 / 14%);
+}
+
+.money-balance-hint {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.money-alert {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.money-alert.error {
+  border: 1px solid var(--color-danger-border);
+  background: var(--color-danger-bg);
+  color: var(--color-danger-ink);
+}
+
+.money-alert.success {
+  border: 1px solid #bfe8d2;
+  background: var(--color-success-bg);
+  color: var(--color-success-ink);
+}
+
+@media (max-width: 600px) {
+  .money-card {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,58 @@
+.branch-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+
+.branch-summary-card {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 20px;
+}
+
+.kpi-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.kpi-blue {
+  background: #edf2ff;
+  color: #274dc7;
+}
+
+.kpi-teal {
+  background: #e5f7f4;
+  color: #087361;
+}
+
+.kpi-violet {
+  background: #f0ebff;
+  color: #5c3bb5;
+}
+
+.kpi-label {
+  color: var(--color-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  font-size: clamp(23px, 2.5vw, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.kpi-note {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 13px;
+}

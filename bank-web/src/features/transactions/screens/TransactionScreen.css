@@ -1,0 +1,175 @@
+.transactions-account {
+  margin: 6px 0 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.table-panel {
+  overflow: hidden;
+}
+
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+}
+
+.table-toolbar h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.table-subtitle {
+  margin: 3px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.table-search {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 9px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+
+.table-search:focus-within {
+  border-color: var(--color-brand);
+  outline: 3px solid rgb(36 78 219 / 12%);
+}
+
+.table-search input {
+  width: 200px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  outline: none;
+}
+
+.table-status {
+  margin: 0;
+  padding: 20px 22px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.data-table thead {
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface-subtle);
+  color: var(--color-muted);
+}
+
+.data-table th {
+  padding: 12px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  padding-left: 22px;
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+  padding-right: 22px;
+}
+
+.data-table tbody tr {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.data-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.data-table td {
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+.txn-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.txn-cell strong {
+  display: block;
+  color: var(--color-ink);
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.txn-cell div > span {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-muted);
+  font-size: 12.5px;
+}
+
+.txn-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+.txn-icon.credit {
+  background: var(--color-success-bg);
+  color: var(--color-success-ink);
+}
+
+.muted-cell {
+  color: var(--color-muted);
+}
+
+.align-right {
+  text-align: right;
+}
+
+.amount-cell {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.positive-amount {
+  color: var(--color-success-ink);
+}
+
+@media (max-width: 600px) {
+  .table-search {
+    width: 100%;
+  }
+
+  .table-search input {
+    width: 100%;
+  }
+}
