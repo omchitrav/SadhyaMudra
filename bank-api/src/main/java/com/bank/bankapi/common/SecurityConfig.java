@@ -95,7 +95,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
 
                 // Customer routes
-                .requestMatchers("/api/accounts/my", "/api/accounts/my/**", "/api/customers/me").hasRole("CUSTOMER")
+                .requestMatchers("/api/accounts/my", "/api/accounts/my/**", "/api/customers/me", "/api/loans/my").hasRole("CUSTOMER")
 
              // Admin-only routes (must come before /api/staff/** and anyRequest)
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
@@ -107,8 +107,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/staff/**").hasRole("STAFF")
                 .requestMatchers(HttpMethod.GET, "/api/accounts/customer/**", "/api/accounts/*/transactions").hasRole("STAFF")
                 .anyRequest().hasRole("ADMIN")            
-             // Customer routes
-                .requestMatchers("/api/accounts/my", "/api/accounts/my/**", "/api/customers/me", "/api/loans/my").hasRole("CUSTOMER"));
+             
+                );
         
 
         return http.build();
