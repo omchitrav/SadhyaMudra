@@ -1,5 +1,11 @@
 import { apiFetch } from "../../../shared/api/apiClient";
-import type { CreateLoanRequest, Loan } from "../types/loan";
+import type {
+  CreateLoanRequest,
+  Loan,
+  LoanCategory,
+  LoanType,
+  UpdateLoanCategoryPayload,
+} from "../types/loan";
 
 async function readErrorMessage(
   response: Response,
@@ -29,7 +35,10 @@ export async function fetchMyLoans(): Promise<Loan[]> {
 
   if (!response.ok) {
     throw new Error(
-      await readErrorMessage(response, `Could not load loans (${response.status})`),
+      await readErrorMessage(
+        response,
+        `Could not load loans (${response.status})`,
+      ),
     );
   }
 
@@ -41,7 +50,10 @@ export async function fetchAllLoans(): Promise<Loan[]> {
 
   if (!response.ok) {
     throw new Error(
-      await readErrorMessage(response, `Could not load loans (${response.status})`),
+      await readErrorMessage(
+        response,
+        `Could not load loans (${response.status})`,
+      ),
     );
   }
 
@@ -106,4 +118,41 @@ export async function rejectLoanRequest(
   }
 
   return (await response.json()) as Loan;
+}
+
+export async function fetchLoanCategories(): Promise<LoanCategory[]> {
+  const response = await apiFetch("/api/loans/categories");
+
+  if (!response.ok) {
+    throw new Error(
+      await readErrorMessage(
+        response,
+        `Could not load loan categories (${response.status})`,
+      ),
+    );
+  }
+
+  return (await response.json()) as LoanCategory[];
+}
+
+export async function updateLoanCategory(
+  loanType: LoanType,
+  payload: UpdateLoanCategoryPayload,
+): Promise<LoanCategory> {
+  const response = await apiFetch(`/api/admin/loans/categories/${loanType}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      await readErrorMessage(
+        response,
+        `Could not update loan category (${response.status})`,
+      ),
+    );
+  }
+
+  return (await response.json()) as LoanCategory;
 }

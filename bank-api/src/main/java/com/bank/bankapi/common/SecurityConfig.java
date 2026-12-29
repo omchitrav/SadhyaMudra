@@ -106,6 +106,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/accounts/*/transactions/**").hasRole("STAFF")
                 .requestMatchers("/api/staff/**").hasRole("STAFF")
                 .requestMatchers(HttpMethod.GET, "/api/accounts/customer/**", "/api/accounts/*/transactions").hasRole("STAFF")
+             // All signed-in users (Customer, Staff, Admin) can read loan category rates & rules
+                .requestMatchers(HttpMethod.GET, "/api/loans/categories").authenticated()
                 .anyRequest().hasRole("ADMIN")            
              
                 );

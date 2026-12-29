@@ -1,15 +1,17 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   approveLoanRequest,
   calculateMonthlyEmi,
   createLoanRequest,
+  fetchLoanCategories,
   rejectLoanRequest,
+  updateLoanCategory,
 } from "../api/loansApi";
 import { UnauthorizedError } from "../../../shared/api/apiClient";
 import { formatMoney } from "../../../shared/utils/format";
 import type { StaffCustomer } from "../../staff/types/staffCustomer";
 import type { StaffAccount } from "../../staff/types/staffAccount";
-import type { Loan, LoanStatus, LoanType } from "../types/loan";
+import type { Loan, LoanCategory, LoanStatus, LoanType } from "../types/loan";
 import "../../staff/components/StaffAdminPanel.css";
 import "../screens/CustomerLoansScreen.css";
 
@@ -62,7 +64,10 @@ export default function LoanManagementPanel({
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
 
-  // Review state
+  // Review & category rates state
+  const [categories, setCategories] = useState<LoanCategory[]>([]);
+  const [savingCategory, setSavingCategory] = useState<LoanType | null>(null);
+  const [categoryError, setCategoryError] = useState("");
   const [filter, setFilter] = useState<FilterTab>(
     canApprove ? "PENDING" : "ALL",
   );
@@ -70,6 +75,85 @@ export default function LoanManagementPanel({
   const [rejectingLoanId, setRejectingLoanId] = useState<number | null>(null);
   const [rejectionReason, setRejectionReason] = useState("");
   const [actionError, setActionError] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadCategories() {
+      try {
+        const result = await fetchLoanCategories();
+        if (!cancelled) {
+          setCategories(result);
+          const matching = result.find((c) => c.loanType === loanType);
+          if (matching) {
+            setAnnualInterestRate(String(matching.annualInterestRate));
+          }
+        }
+      } catch (err) {
+        if (err instanceof UnauthorizedError && !cancelled) {
+          onUnauthorized();
+        }
+      }
+    }
+
+    void loadCategories();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onUnauthorized]);
+
+  function updateCategoryField(
+    type: LoanType,
+    field: keyof LoanCategory,
+    value: string | number,
+  ) {
+    setCategories((prev) =>
+      prev.map((cat) =>
+        cat.loanType === type ? { ...cat, [field]: value } : cat,
+      ),
+    );
+  }
+
+  async function handleSaveCategory(category: LoanCategory) {
+    setSavingCategory(category.loanType);
+    setCategoryError("");
+
+    try {
+      const updated = await updateLoanCategory(category.loanType, {
+        displayName: category.displayName.trim(),
+        description: category.description.trim(),
+        annualInterestRate: Number(category.annualInterestRate),
+        minAmount: Number(category.minAmount),
+        maxAmount: Number(category.maxAmount),
+        minTenureMonths: Number(category.minTenureMonths),
+        maxTenureMonths: Number(category.maxTenureMonths),
+      });
+      setCategories((prev) =>
+        prev.map((cat) =>
+          cat.loanType === updated.loanType ? updated : cat,
+        ),
+      );
+      if (updated.loanType === loanType) {
+        setAnnualInterestRate(String(updated.annualInterestRate));
+      }
+      await onLoansChanged(
+        `${updated.displayName} rate updated to ${updated.annualInterestRate}% p.a.`,
+      );
+    } catch (err) {
+      if (err instanceof UnauthorizedError) {
+        onUnauthorized();
+        return;
+      }
+      setCategoryError(
+        err instanceof Error
+          ? err.message
+          : "Could not save loan category rate.",
+      );
+    } finally {
+      setSavingCategory(null);
+    }
+  }
 
   const customerAccounts = useMemo(() => {
     const parsed = Number(customerId);
@@ -207,6 +291,176 @@ export default function LoanManagementPanel({
 
   return (
     <div className="admin-grid">
+      {canApprove && categories.length > 0 && (
+        <section className="panel admin-card admin-card-wide">
+          <div className="admin-card-head">
+            <span className="admin-icon kpi-teal" aria-hidden="true">
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 20V10M18 20V4M6 20v-4" />
+              </svg>
+            </span>
+            <div>
+              <h2 className="display-heading">Loan category rates &amp; rules</h2>
+              <p>
+                Changes update the customer loan categories and EMI calculator
+                immediately.
+              </p>
+            </div>
+          </div>
+
+          {categoryError && (
+            <p className="admin-error" role="alert">
+              {categoryError}
+            </p>
+          )}
+
+          <div className="category-editor-grid">
+            {categories.map((category) => (
+              <div className="category-editor-item admin-form" key={category.loanType}>
+                <div className="loan-category-top">
+                  <strong>{category.loanType}</strong>
+                  <span className="status-pill positive tabular">
+                    {category.annualInterestRate}% p.a.
+                  </span>
+                </div>
+
+                <label>
+                  Display name
+                  <input
+                    value={category.displayName}
+                    onChange={(event) =>
+                      updateCategoryField(
+                        category.loanType,
+                        "displayName",
+                        event.target.value,
+                      )
+                    }
+                  />
+                </label>
+
+                <label>
+                  Description
+                  <input
+                    value={category.description}
+                    onChange={(event) =>
+                      updateCategoryField(
+                        category.loanType,
+                        "description",
+                        event.target.value,
+                      )
+                    }
+                  />
+                </label>
+
+                <div className="admin-field-row">
+                  <label>
+                    Rate (% p.a.)
+                    <input
+                      type="number"
+                      step="0.05"
+                      min="0.01"
+                      max="50"
+                      value={category.annualInterestRate}
+                      onChange={(event) =>
+                        updateCategoryField(
+                          category.loanType,
+                          "annualInterestRate",
+                          Number(event.target.value),
+                        )
+                      }
+                    />
+                  </label>
+                  <label>
+                    Min amount
+                    <input
+                      type="number"
+                      min="1000"
+                      step="1000"
+                      value={category.minAmount}
+                      onChange={(event) =>
+                        updateCategoryField(
+                          category.loanType,
+                          "minAmount",
+                          Number(event.target.value),
+                        )
+                      }
+                    />
+                  </label>
+                  <label>
+                    Max amount
+                    <input
+                      type="number"
+                      min="1000"
+                      step="1000"
+                      value={category.maxAmount}
+                      onChange={(event) =>
+                        updateCategoryField(
+                          category.loanType,
+                          "maxAmount",
+                          Number(event.target.value),
+                        )
+                      }
+                    />
+                  </label>
+                  <label>
+                    Min months
+                    <input
+                      type="number"
+                      min="1"
+                      max="360"
+                      value={category.minTenureMonths}
+                      onChange={(event) =>
+                        updateCategoryField(
+                          category.loanType,
+                          "minTenureMonths",
+                          Number(event.target.value),
+                        )
+                      }
+                    />
+                  </label>
+                  <label>
+                    Max months
+                    <input
+                      type="number"
+                      min="1"
+                      max="360"
+                      value={category.maxTenureMonths}
+                      onChange={(event) =>
+                        updateCategoryField(
+                          category.loanType,
+                          "maxTenureMonths",
+                          Number(event.target.value),
+                        )
+                      }
+                    />
+                  </label>
+                </div>
+
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={savingCategory === category.loanType}
+                  onClick={() => void handleSaveCategory(category)}
+                >
+                  {savingCategory === category.loanType
+                    ? "Saving…"
+                    : `Save ${category.loanType}`}
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="panel admin-card admin-card-wide">
         <div className="admin-card-head">
           <span className="admin-icon kpi-blue" aria-hidden="true">
@@ -284,7 +538,10 @@ export default function LoanManagementPanel({
                 onChange={(event) => {
                   const next = event.target.value as LoanType;
                   setLoanType(next);
-                  setAnnualInterestRate(DEFAULT_RATES[next]);
+                  const live = categories.find((c) => c.loanType === next);
+                  setAnnualInterestRate(
+                    live ? String(live.annualInterestRate) : DEFAULT_RATES[next],
+                  );
                 }}
               >
                 <option value="PERSONAL">PERSONAL</option>

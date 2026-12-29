@@ -2,6 +2,29 @@ export type LoanType = "PERSONAL" | "HOME" | "AUTO" | "EDUCATION";
 
 export type LoanStatus = "PENDING" | "ACTIVE" | "REJECTED" | "CLOSED";
 
+export type LoanCategory = {
+  loanType: LoanType;
+  displayName: string;
+  description: string;
+  annualInterestRate: number;
+  minAmount: number;
+  maxAmount: number;
+  minTenureMonths: number;
+  maxTenureMonths: number;
+  currency: string;
+  updatedAt?: string;
+};
+
+export type UpdateLoanCategoryPayload = {
+  displayName: string;
+  description: string;
+  annualInterestRate: number;
+  minAmount: number;
+  maxAmount: number;
+  minTenureMonths: number;
+  maxTenureMonths: number;
+};
+
 export type Loan = {
   id: number;
   customerId: number;

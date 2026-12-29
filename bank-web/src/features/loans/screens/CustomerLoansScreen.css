@@ -200,3 +200,243 @@
     grid-template-columns: 1fr;
   }
 }
+
+.loans-section-block {
+  display: grid;
+  gap: 14px;
+}
+
+.loans-subheading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.loans-subheading p {
+  margin: 3px 0 0;
+  color: var(--color-muted);
+  font-size: 13.5px;
+}
+
+.loan-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+}
+
+.loan-category-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 18px;
+  text-align: left;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.loan-category-card:hover {
+  border-color: var(--color-brand-border);
+  transform: translateY(-1px);
+}
+
+.loan-category-card.selected {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgb(36 78 219 / 12%);
+}
+
+.loan-category-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.loan-category-top strong {
+  font-size: 16px;
+}
+
+.loan-category-desc {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.loan-category-limits {
+  display: grid;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.loan-calc-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 1fr);
+  gap: 28px;
+  padding: 26px;
+  border-radius: 20px;
+}
+
+.loan-calc-inputs {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.loan-calc-inputs h2 {
+  margin: 4px 0 6px;
+  font-size: 22px;
+}
+
+.calc-field {
+  display: grid;
+  gap: 8px;
+}
+
+.calc-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.calc-field-head strong {
+  color: var(--color-ink);
+  font-size: 15px;
+}
+
+.calc-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-brand);
+  cursor: pointer;
+}
+
+.calc-range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.loan-calc-result {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--color-brand-border);
+  border-radius: 16px;
+  background: var(--color-surface-subtle);
+}
+
+.calc-emi-label {
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.calc-emi-value {
+  font-family: var(--font-display);
+  color: var(--color-brand);
+  font-size: clamp(28px, 3.2vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.calc-split-bar {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #168b82;
+}
+
+.calc-bar-principal {
+  display: block;
+  height: 100%;
+  background: var(--color-brand);
+  transition: width 160ms ease;
+}
+
+.calc-split-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.calc-split-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  margin-right: 5px;
+}
+
+.dot-principal {
+  background: var(--color-brand);
+}
+
+.dot-interest {
+  background: #168b82;
+}
+
+.calc-breakdown {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+}
+
+.calc-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.calc-breakdown dt {
+  color: var(--color-muted);
+}
+
+.calc-breakdown dd {
+  margin: 0;
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.calc-total-row {
+  padding-top: 8px;
+  border-top: 1px dashed var(--color-line);
+  font-weight: 700;
+}
+
+.category-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+}
+
+.category-editor-item {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface-subtle);
+}
+
+@media (max-width: 860px) {
+  .loan-calc-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
