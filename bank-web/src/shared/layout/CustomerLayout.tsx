@@ -17,19 +17,23 @@ export default function CustomerLayout({
   const navigate = useNavigate();
   const location = useLocation();
 
-  const activeScreen: "accounts" | "transactions" | "profile" =
+  const activeScreen: "accounts" | "transactions" | "loans" | "profile" =
     location.pathname.startsWith("/transactions")
       ? "transactions"
-      : location.pathname.startsWith("/profile")
-        ? "profile"
-        : "accounts";
+      : location.pathname.startsWith("/loans")
+        ? "loans"
+        : location.pathname.startsWith("/profile")
+          ? "profile"
+          : "accounts";
 
   const pageLabel =
     activeScreen === "transactions"
       ? "Transactions"
-      : activeScreen === "profile"
-        ? "Profile"
-        : "Accounts";
+      : activeScreen === "loans"
+        ? "Loans"
+        : activeScreen === "profile"
+          ? "Profile"
+          : "Accounts";
 
   return (
     <div className="dashboard-layout">
@@ -40,6 +44,8 @@ export default function CustomerLayout({
         onNavigate={(nextScreen) => {
           if (nextScreen === "accounts") {
             navigate("/accounts");
+          } else if (nextScreen === "loans") {
+            navigate("/loans");
           } else if (nextScreen === "profile") {
             navigate("/profile");
           } else if (accounts.length > 0) {

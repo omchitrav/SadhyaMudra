@@ -12,10 +12,13 @@ import { UnauthorizedError } from "../../../shared/api/apiClient";
 import { formatMoney, getInitials } from "../../../shared/utils/format";
 import AppHeader from "../../../shared/layout/AppHeader";
 import BranchActivitySummary from "../components/BranchActivitySummary";
+import LoanManagementPanel from "../../loans/components/LoanManagementPanel";
 import StaffAdminPanel from "../components/StaffAdminPanel";
 import StaffAccessPanel from "../components/StaffAccessPanel";
 import StaffReportsPanel from "../components/StaffReportsPanel";
 import TransactionVolumeChart from "../components/TransactionVolumeChart";
+import { fetchAllLoans } from "../../loans/api/loansApi";
+import type { Loan } from "../../loans/types/loan";
 import type { StaffCustomer } from "../types/staffCustomer";
 import type { StaffAccount } from "../types/staffAccount";
 import type { AccountTransaction } from "../../transactions/types/transaction";
@@ -37,6 +40,7 @@ type StaffSection =
   | "accounts"
   | "transactions"
   | "operations"
+  | "loans"
   | "staffAccess"
   | "reports"
   | "audit";
@@ -63,6 +67,7 @@ const SECTION_LABELS: Record<StaffSection, string> = {
   accounts: "Accounts",
   transactions: "Transactions",
   operations: "Operations",
+  loans: "Loans",
   staffAccess: "Staff access",
   reports: "Reports",
   audit: "Audit log",
@@ -74,6 +79,7 @@ const SECTION_SLUGS: Record<StaffSection, string> = {
   accounts: "/accounts",
   transactions: "/transactions",
   operations: "/operations",
+  loans: "/loans",
   staffAccess: "/access",
   reports: "/reports",
   audit: "/audit",
@@ -208,6 +214,8 @@ export default function StaffDashboardScreen({
   const [accountMessage, setAccountMessage] = useState("Loading accounts…");
   const [notice, setNotice] = useState("");
   const [staffCount, setStaffCount] = useState<number | undefined>(undefined);
+  const [loans, setLoans] = useState<Loan[]>([]);
+  const [loansLoading, setLoansLoading] = useState(false);
   const [auditEntries, setAuditEntries] = useState<AuditEntry[]>([]);
 
   const displayName = session.displayName ?? session.username;
@@ -278,6 +286,28 @@ export default function StaffDashboardScreen({
       cancelled = true;
     };
   }, [isAdmin, onUnauthorized]);
+
+  const loadLoans = useCallback(async () => {
+    setLoansLoading(true);
+    try {
+      const result = await fetchAllLoans();
+      setLoans(result);
+    } catch (error) {
+      if (error instanceof UnauthorizedError) {
+        onUnauthorized();
+      }
+    } finally {
+      setLoansLoading(false);
+    }
+  }, [onUnauthorized]);
+
+  useEffect(() => {
+    void loadLoans();
+  }, [loadLoans]);
+
+  const pendingLoanCount = loans.filter(
+    (loan) => loan.status === "PENDING",
+  ).length;
 
   useEffect(() => {
     if (allAccounts.length === 0) {
@@ -603,6 +633,33 @@ export default function StaffDashboardScreen({
               <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Zm-3-10 2 2 4-4" />
             </svg>
             Operations
+          </button>
+
+          <button
+            type="button"
+            className={
+              activeSection === "loans" ? "sidebar-item active" : "sidebar-item"
+            }
+            aria-current={activeSection === "loans" ? "page" : undefined}
+            onClick={() => goToSection("loans")}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 10h18M6 6h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm5 7h2" />
+            </svg>
+            Loans
+            {pendingLoanCount > 0 && (
+              <span className="sidebar-badge">{pendingLoanCount}</span>
+            )}
           </button>
         </nav>
 
@@ -1117,6 +1174,21 @@ export default function StaffDashboardScreen({
               customers={customers}
               accounts={allAccounts}
               onDataChanged={refreshAfterMutation}
+              onUnauthorized={onUnauthorized}
+            />
+          )}
+
+          {activeSection === "loans" && (
+            <LoanManagementPanel
+              customers={customers}
+              accounts={allAccounts}
+              loans={loans}
+              loading={loansLoading}
+              canApprove={isAdmin}
+              onLoansChanged={async (msg) => {
+                await loadLoans();
+                await refreshAfterMutation(msg);
+              }}
               onUnauthorized={onUnauthorized}
             />
           )}

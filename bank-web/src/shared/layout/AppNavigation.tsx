@@ -2,10 +2,12 @@ import { getInitials } from "../utils/format";
 import "./AppNavigation.css";
 
 type AppNavigationProps = {
-  activeScreen: "accounts" | "transactions" | "profile";
+  activeScreen: "accounts" | "transactions" | "loans" | "profile";
   hasSelectedAccount: boolean;
   username: string;
-  onNavigate: (screen: "accounts" | "transactions" | "profile") => void;
+  onNavigate: (
+    screen: "accounts" | "transactions" | "loans" | "profile",
+  ) => void;
 };
 
 export default function AppNavigation({
@@ -79,6 +81,30 @@ export default function AppNavigation({
             <path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4" />
           </svg>
           Transactions
+        </button>
+
+        <button
+          type="button"
+          className={
+            activeScreen === "loans" ? "sidebar-item active" : "sidebar-item"
+          }
+          aria-current={activeScreen === "loans" ? "page" : undefined}
+          onClick={() => onNavigate("loans")}
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 9h18L12 3 3 9Zm0 12h18M5 17h14M7 10v7m5-7v7m5-7v7" />
+          </svg>
+          Loans
         </button>
 
         <button

@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import CustomerLayout from "./shared/layout/CustomerLayout";
 import SignInScreen from "./features/auth/screens/SignInScreen";
 import AccountsScreen from "./features/accounts/screens/AccountScreen";
+import CustomerLoansScreen from "./features/loans/screens/CustomerLoansScreen";
 import TransactionsScreen from "./features/transactions/screens/TransactionScreen";
 import ProfileScreen from "./features/profile/screens/ProfileScreen";
 import StaffDashboardScreen from "./features/staff/screens/StaffDashboardScreen";
@@ -240,6 +241,12 @@ export default function App() {
                   accounts={accounts}
                   onUnauthorized={handleUnauthorized}
                 />
+              }
+            />
+            <Route
+              path="/loans"
+              element={
+                <CustomerLoansScreen onUnauthorized={handleUnauthorized} />
               }
             />
             <Route

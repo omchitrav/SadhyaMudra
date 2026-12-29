@@ -106,7 +106,10 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/accounts/*/transactions/**").hasRole("STAFF")
                 .requestMatchers("/api/staff/**").hasRole("STAFF")
                 .requestMatchers(HttpMethod.GET, "/api/accounts/customer/**", "/api/accounts/*/transactions").hasRole("STAFF")
-                .anyRequest().hasRole("ADMIN")            );
+                .anyRequest().hasRole("ADMIN")            
+             // Customer routes
+                .requestMatchers("/api/accounts/my", "/api/accounts/my/**", "/api/customers/me", "/api/loans/my").hasRole("CUSTOMER"));
+        
 
         return http.build();
     }
